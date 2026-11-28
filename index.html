@@ -1,28 +1,957 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <!-- Required meta tags -->
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TURBOPASCAL_ART — Code is a form of art.</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Retro & Pixel Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Press+Start+2P&family=Share+Tech+Mono&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #020813;
+      --bg-panel: #040e1f;
+      --cyan-glow: #00e5ff;
+      --blue-bright: #0088ff;
+      --blue-border: #0a4d8c;
+      --blue-border-bright: #00a8ff;
+    }
 
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
+    * {
+      box-sizing: border-box;
+    }
 
-  <title>Hello, world!</title>
+    html {
+      scroll-behavior: smooth;
+      background-color: #020813;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #020813;
+      color: #e6f4ff;
+      font-family: 'Fira Code', 'Share Tech Mono', monospace;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Pixel Display Font */
+    .font-pixel {
+      font-family: 'Silkscreen', 'Press Start 2P', monospace;
+      letter-spacing: -0.03em;
+    }
+
+    .font-pixel-strict {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    .font-mono-retro {
+      font-family: 'Fira Code', 'Share Tech Mono', monospace;
+    }
+
+    /* Subtle CRT Scanline & Vignette Overlay */
+    .crt-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 6, 18, 0.22) 50%),
+        radial-gradient(circle at 50% 50%, transparent 65%, rgba(0, 4, 12, 0.55) 100%);
+      background-size: 100% 3px, 100% 100%;
+    }
+
+    /* Pixelated Canvas Rendering */
+    canvas.pixel-canvas {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Glowing Cyan / Blue Borders & Buttons */
+    .glow-border {
+      border: 1px solid rgba(0, 168, 255, 0.55);
+      box-shadow: 0 0 14px rgba(0, 140, 255, 0.16), inset 0 0 12px rgba(0, 140, 255, 0.08);
+    }
+
+    .glow-border-strong {
+      border: 1.5px solid #00a8ff;
+      box-shadow: 0 0 22px rgba(0, 168, 255, 0.35), inset 0 0 18px rgba(0, 136, 255, 0.18);
+    }
+
+    .btn-primary-glow {
+      background: linear-gradient(180deg, #0095ff 0%, #0066cc 100%);
+      border: 1px solid #38bdf8;
+      box-shadow: 0 0 18px rgba(0, 153, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary-glow:hover {
+      background: linear-gradient(180deg, #1aa3ff 0%, #0077e6 100%);
+      box-shadow: 0 0 26px rgba(0, 195, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-glow {
+      background: rgba(3, 14, 30, 0.85);
+      border: 1px solid rgba(0, 168, 255, 0.65);
+      box-shadow: 0 0 12px rgba(0, 140, 255, 0.18);
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary-glow:hover {
+      background: rgba(0, 65, 130, 0.35);
+      border-color: #38bdf8;
+      box-shadow: 0 0 18px rgba(0, 180, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* DOS Turbo Pascal 7.0 IDE Window Styling */
+    .tp-ide-window {
+      background-color: #000099;
+      border: 2px solid #00c8ff;
+      box-shadow: 0 0 28px rgba(0, 170, 255, 0.32), 0 14px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    .tp-ide-inner {
+      border: 1px solid #55ffff;
+      margin: 3px;
+    }
+
+    /* Project Card Hover */
+    .project-card {
+      background: linear-gradient(180deg, rgba(4, 16, 36, 0.92) 0%, rgba(2, 10, 24, 0.98) 100%);
+      border: 1px solid rgba(0, 153, 255, 0.48);
+      box-shadow: 0 0 14px rgba(0, 120, 255, 0.12);
+      transition: all 0.22s ease;
+    }
+
+    .project-card:hover {
+      border-color: #00e5ff;
+      box-shadow: 0 0 22px rgba(0, 210, 255, 0.32);
+      transform: translateY(-3px);
+    }
+
+    .tag-pill {
+      border: 1px solid rgba(0, 174, 255, 0.65);
+      background: rgba(0, 72, 145, 0.22);
+      color: #5ce1ff;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Blinking Cursor Animation */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blinkCursor 1s infinite;
+    }
+  </style>
 </head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-slate-950">
 
-<body>
+  <!-- Subtle CRT Scanline Layer -->
+  <div class="crt-overlay" aria-hidden="true"></div>
 
+  <!-- =========================================================
+       TOP NAVIGATION BAR
+       ========================================================= -->
+  <header class="w-full border-b border-sky-500/35 bg-[#020917]/95 backdrop-blur-sm sticky top-0 z-40">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Left Brand: Borland Logo + Divider + TURBOPASCAL_ART -->
+      <div class="flex items-center space-x-3 sm:space-x-4">
+        <!-- Borland-style Geometric 'B' Emblem -->
+        <a href="#" class="flex flex-col items-center group focus:outline-none" title="Borland Turbo Pascal Tribute">
+          <svg class="w-8 h-7" viewBox="0 0 44 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Stylized Retro Ribbon 'B' -->
+            <path d="M4 3H28L35 9L28 15H4L10 9L4 3Z" fill="#00a8ff"/>
+            <path d="M10 9H34L39 14L31 17H10V9Z" fill="#0066cc"/>
+            <path d="M4 17H30L38 23L30 30H4L11 23L4 17Z" fill="#00c8ff"/>
+            <path d="M11 23H35L29 30H4L11 23Z" fill="#0055b3"/>
+            <!-- Scanline cuts -->
+            <line x1="2" y1="6" x2="40" y2="6" stroke="#020917" stroke-width="1.2"/>
+            <line x1="2" y1="12" x2="40" y2="12" stroke="#020917" stroke-width="1.2"/>
+            <line x1="2" y1="20" x2="40" y2="20" stroke="#020917" stroke-width="1.2"/>
+            <line x1="2" y1="26" x2="40" y2="26" stroke="#020917" stroke-width="1.2"/>
+          </svg>
+          <span class="text-[9px] font-bold tracking-wider text-sky-200 leading-none mt-0.5 font-sans">Borland<sup class="text-[6px]">™</sup></span>
+        </a>
 
-  <!-- Optional JavaScript; choose one of the two! -->
+        <!-- Vertical Separator -->
+        <div class="h-7 w-[1.5px] bg-sky-500/50"></div>
 
-  <!-- Option 1: Bootstrap Bundle with Popper -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous"></script>
+        <!-- TURBOPASCAL_ART Pixel Title -->
+        <a href="#" class="font-pixel text-lg sm:text-2xl tracking-tight flex items-center select-none">
+          <span class="text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.25)]">TURBO</span><span class="text-[#00b8ff] drop-shadow-[0_0_10px_rgba(0,184,255,0.55)]">PASCAL</span><span class="text-white">_ART</span>
+        </a>
+      </div>
 
-  <!-- Option 2: Separate Popper and Bootstrap JS -->
-  <!--
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js" integrity="sha384-SR1sx49pcuLnqZUnnPwx6FCym0wLsk5JZuNx2bPPENzswTNFaQU1RDvt3wT4gWFG" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.min.js" integrity="sha384-j0CNLUeiqtyaRmlzUHCPZ+Gy5fQu0dQ6eZ/xAww941Ai1SxSY+0EQqNXNE6DZiVc" crossorigin="anonymous"></script>
-  -->  
+      <!-- Right Navigation Links -->
+      <nav class="flex items-center space-x-4 sm:space-x-7 text-xs sm:text-sm font-mono-retro">
+        <a href="#about" class="text-[#00d8ff] border-b-2 border-[#00d8ff] pb-1 font-medium transition hover:text-white">About</a>
+        <span class="text-sky-700/60 hidden sm:inline">|</span>
+        <a href="#projects" class="text-slate-300 hover:text-[#00d8ff] transition pb-1">Projects</a>
+        <a href="#philosophy" class="text-slate-300 hover:text-[#00d8ff] transition pb-1 hidden md:inline">Philosophy</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="text-slate-200 hover:text-[#00d8ff] transition ml-1">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= -->
+  <main class="flex-grow">
+
+    <!-- =======================================================
+         HERO SECTION (CASTLE PIXEL ART BACKDROP + LEFT TEXT + RIGHT TP 7.0 IDE)
+         ======================================================= -->
+    <section class="relative w-full border-b border-sky-500/35 overflow-hidden bg-[#020813]">
+      <!-- Procedural Full-Bleed Blue Pixel-Art Castle & Moon Background Canvas -->
+      <div class="absolute inset-0 flex justify-center items-center pointer-events-none">
+        <canvas id="heroCastleCanvas" class="pixel-canvas w-full h-full object-cover opacity-95"></canvas>
+        <!-- Left & Right Vignette Gradients so Text & IDE pop cleanly -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#020813] via-[#020813]/70 to-transparent lg:w-3/5"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#020813] via-transparent to-[#020813]/50"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+        
+        <!-- Hero Left Column: Headline & CTA Buttons -->
+        <div class="lg:col-span-6 space-y-5">
+          <p class="text-[#00d8ff] text-xs sm:text-sm font-bold tracking-[0.14em] uppercase drop-shadow-[0_0_8px_rgba(0,216,255,0.5)]">
+            // DIGITAL ART &amp; PROGRAMMING
+          </p>
+
+          <h1 class="font-pixel text-4xl sm:text-5xl xl:text-[3.55rem] leading-[1.08] tracking-tight">
+            <span class="block text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">Code is a</span>
+            <span class="block text-[#008cff] drop-shadow-[0_0_18px_rgba(0,140,255,0.55)] mt-1">form of art.</span>
+          </h1>
+
+          <p class="text-slate-200/95 text-xs sm:text-sm leading-relaxed max-w-md font-mono-retro drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
+            Exploring the intersection of classic programming, computational creativity and digital art.. Inspired by the elegance of Turbo Pascal.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 flex flex-wrap items-center gap-3.5">
+            <a href="#projects" class="btn-primary-glow px-5 py-3 rounded text-white text-xs font-bold tracking-wider uppercase inline-flex items-center gap-2">
+              <span>EXPLORE PROJECTS</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-secondary-glow px-5 py-3 rounded text-slate-100 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-2.5">
+              <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>GITHUB PROFILE</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Column: Authentic MS-DOS Turbo Pascal 7.0 IDE Window -->
+        <div class="lg:col-span-6 flex justify-center lg:justify-end">
+          <div class="tp-ide-window rounded-sm w-full max-w-[535px] select-none font-mono-retro">
+            <!-- Window Title Bar -->
+            <div class="bg-[#001a66] border-b border-[#00c8ff] px-2.5 py-1.5 flex items-center justify-between">
+              <span class="text-white text-xs sm:text-[13px] font-semibold tracking-wider">
+                ART.PAS &ndash; TURBO PASCAL 7.0
+              </span>
+              <!-- Classic DOS Window Buttons [_] [□] [X] -->
+              <div class="flex items-center space-x-1">
+                <button type="button" onclick="runCompilerFlash()" title="Minimize" class="w-4 h-4 bg-[#003399] border border-[#55ffff] text-white text-[10px] leading-none flex items-center justify-center hover:bg-sky-600">_</button>
+                <button type="button" onclick="runCompilerFlash()" title="Maximize" class="w-4 h-4 bg-[#003399] border border-[#55ffff] text-white text-[10px] leading-none flex items-center justify-center hover:bg-sky-600">□</button>
+                <button type="button" onclick="runCompilerFlash()" title="Close" class="w-4 h-4 bg-[#003399] border border-[#55ffff] text-white text-[10px] leading-none flex items-center justify-center hover:bg-rose-600">×</button>
+              </div>
+            </div>
+
+            <!-- Inner Cyan Double-Line Frame -->
+            <div class="tp-ide-inner bg-[#000088] px-3 py-2.5 text-xs sm:text-[13px] leading-[1.48] overflow-x-auto">
+              <div class="min-w-[390px]">
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">01</span><span><strong class="text-[#ffff55]">PROGRAM</strong> <span class="text-white">DigitalArt;</span></span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">02</span><span><strong class="text-[#ffff55]">USES</strong> <span class="text-white">Graph, Crt;</span></span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">03</span><span>&nbsp;</span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">04</span><span><strong class="text-[#ffff55]">VAR</strong></span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">05</span><span class="pl-6 text-white">imagination : <strong class="text-[#ffff55]">BOOLEAN</strong>;</span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">06</span><span class="pl-6 text-white">creativity &nbsp;: <strong class="text-[#ffff55]">INTEGER</strong>;</span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">07</span><span>&nbsp;</span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">08</span><span><strong class="text-[#ffff55]">BEGIN</strong></span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">09</span><span class="pl-6 text-white">ClrScr;</span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">10</span><span class="pl-6 text-white">imagination := <strong class="text-[#55ff55]">TRUE</strong>;</span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">11</span><span class="pl-6 text-white">creativity := <strong class="text-[#55ff55]">INFINITE</strong>;</span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">12</span><span>&nbsp;</span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">13</span><span class="pl-6 text-white">CreateSomethingBeautiful;</span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">14</span><span>&nbsp;</span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">15</span><span class="pl-6 italic text-[#55ffff]">{ Beyond the limits of code }</span></div>
+                <div class="flex"><span class="text-[#6699cc] w-8 select-none">16</span><span><strong class="text-[#ffff55]">END</strong><span class="text-white">.</span><span class="inline-block w-2 h-3.5 bg-[#ffff55] ml-1 align-middle cursor-blink"></span></span></div>
+              </div>
+            </div>
+
+            <!-- IDE Status Bar -->
+            <div id="ideStatusBar" class="bg-[#001a66] border-t border-[#00c8ff] px-3 py-1 flex items-center justify-between text-[11px] sm:text-xs font-semibold">
+              <div>
+                <span class="text-[#ffff55]">F1</span> <span class="text-sky-200">Help</span>
+              </div>
+              <div id="compilerStatusText" class="text-[#55ffff] tracking-wider">
+                COMPILER: READY
+              </div>
+              <div class="text-[#ffff55]">
+                TP 7.0
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         01 / ABOUT & PHILOSOPHY SECTION (WITH PIXEL-ART WIZARD QUOTE BOX)
+         ======================================================= -->
+    <section id="about" class="w-full border-b border-sky-500/35 bg-[#030b1a]">
+      <div id="philosophy" class="max-w-[1400px] mx-auto px-4 sm:px-8 py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left Text Column -->
+        <div class="lg:col-span-6 space-y-3">
+          <p class="text-[#00d8ff] text-xs font-bold tracking-[0.14em] uppercase">
+            01 / ABOUT
+          </p>
+          <h2 class="font-pixel text-2xl sm:text-3xl text-white leading-snug">
+            Where logic meets <span class="text-[#00b8ff]">imagination.</span>
+          </h2>
+          <p class="text-slate-300 text-xs sm:text-[13px] leading-relaxed max-w-xl pt-1">
+            Turbo Pascal Art is a creative space dedicated to algorithmic thinking, procedural graphics and the legacy of classical programming. A tribute to an era when creativity lived inside every line of code.
+          </p>
+        </div>
+
+        <!-- Right Quote Box with Pixel-Art Wizard -->
+        <div class="lg:col-span-6">
+          <div class="glow-border-strong rounded-md bg-gradient-to-r from-[#041229] via-[#061a3a] to-[#04132b] overflow-hidden flex flex-col sm:flex-row items-stretch justify-between">
+            <!-- Quote Text -->
+            <div class="p-5 sm:p-6 flex flex-col justify-center space-y-3 sm:w-[63%]">
+              <blockquote class="italic text-slate-100 text-sm sm:text-[15px] leading-relaxed">
+                &ldquo;Great art <span class="text-[#38bdf8]">doesn't always begin</span> with a brush. Sometimes it begins with a blinking cursor.&rdquo;
+              </blockquote>
+              <p class="text-[#00c8ff] text-[11px] font-bold tracking-[0.12em] uppercase">
+                &mdash; TURBO PASCAL ART
+              </p>
+            </div>
+
+            <!-- Procedural Blue Pixel-Art Wizard Canvas -->
+            <div class="sm:w-[37%] min-h-[155px] bg-[#020b1c] border-t sm:border-t-0 sm:border-l border-sky-500/35 flex items-center justify-center relative overflow-hidden">
+              <canvas id="wizardCanvas" class="pixel-canvas w-full h-full object-cover"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         02 / PROJECTS SECTION (4 CREATIVE EXPERIMENT CARDS)
+         ======================================================= -->
+    <section id="projects" class="w-full bg-[#020813] py-10 lg:py-12">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-8 grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Intro Column -->
+        <div class="xl:col-span-3 space-y-3">
+          <p class="text-[#00d8ff] text-xs font-bold tracking-[0.14em] uppercase">
+            02 / PROJECTS
+          </p>
+          <h2 class="font-pixel text-2xl sm:text-3xl text-white leading-tight">
+            Creative <span class="text-[#00b8ff] block sm:inline xl:block">experiments.</span>
+          </h2>
+          <p class="text-slate-300 text-xs sm:text-[13px] leading-relaxed pt-1">
+            A collection of experiments where code becomes a medium for artistic expression.
+          </p>
+        </div>
+
+        <!-- Right 4 Cards Grid -->
+        <div class="xl:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- Card 1: ASCII Portraits -->
+          <article class="project-card rounded-md p-2.5 flex flex-col justify-between">
+            <div>
+              <div class="w-full h-28 rounded overflow-hidden border border-sky-500/40 bg-[#020a18] mb-3">
+                <canvas id="cardAsciiCanvas" class="pixel-canvas w-full h-full"></canvas>
+              </div>
+              <h3 class="text-white font-bold text-sm tracking-tight mb-1">ASCII Portraits</h3>
+              <p class="text-slate-300 text-[11px] leading-snug mb-3">
+                Character-based portraits and typographic art.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="tag-pill px-1.5 py-0.5 rounded-sm font-semibold">ASCII</span>
+              <span class="tag-pill px-1.5 py-0.5 rounded-sm font-semibold">TYPOGRAPHY</span>
+              <span class="tag-pill px-1.5 py-0.5 rounded-sm font-semibold">ART</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Procedural Worlds -->
+          <article class="project-card rounded-md p-2.5 flex flex-col justify-between">
+            <div>
+              <div class="w-full h-28 rounded overflow-hidden border border-sky-500/40 bg-[#020a18] mb-3">
+                <canvas id="cardFractalCanvas" class="pixel-canvas w-full h-full"></canvas>
+              </div>
+              <h3 class="text-white font-bold text-sm tracking-tight mb-1">Procedural Worlds</h3>
+              <p class="text-slate-300 text-[11px] leading-snug mb-3">
+                Mathematical patterns and fractals.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="tag-pill px-1.5 py-0.5 rounded-sm font-semibold">ALGORITHMS</span>
+              <span class="tag-pill px-1.5 py-0.5 rounded-sm font-semibold">GENERATIVE</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Retro Graphics -->
+          <article class="project-card rounded-md p-2.5 flex flex-col justify-between">
+            <div>
+              <div class="w-full h-28 rounded overflow-hidden border border-sky-500/40 bg-[#020a18] mb-3">
+                <canvas id="cardRetroCanvas" class="pixel-canvas w-full h-full"></canvas>
+              </div>
+              <h3 class="text-white font-bold text-sm tracking-tight mb-1">Retro Graphics</h3>
+              <p class="text-slate-300 text-[11px] leading-snug mb-3">
+                Classic DOS aesthetics and pixel art.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="tag-pill px-1.5 py-0.5 rounded-sm font-semibold">TURBO PASCAL</span>
+              <span class="tag-pill px-1.5 py-0.5 rounded-sm font-semibold">RETRO</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Digital Illustrations -->
+          <article class="project-card rounded-md p-2.5 flex flex-col justify-between">
+            <div>
+              <div class="w-full h-28 rounded overflow-hidden border border-sky-500/40 bg-[#020a18] mb-3">
+                <canvas id="cardMandalaCanvas" class="pixel-canvas w-full h-full"></canvas>
+              </div>
+              <h3 class="text-white font-bold text-sm tracking-tight mb-1">Digital Illustrations</h3>
+              <p class="text-slate-300 text-[11px] leading-snug mb-3">
+                Intricate patterns and algorithmic art.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="tag-pill px-1.5 py-0.5 rounded-sm font-semibold">COMPUTATIONAL</span>
+              <span class="tag-pill px-1.5 py-0.5 rounded-sm font-semibold">CREATIVITY</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       BOTTOM FOOTER BAR
+       ========================================================= -->
+  <footer class="w-full border-t border-sky-500/35 bg-[#020813] py-4">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div class="flex items-center flex-wrap justify-center sm:justify-start gap-2.5">
+        <span class="font-pixel text-[#00b8ff] text-sm tracking-tight">TURBOPASCAL_ART</span>
+        <span class="text-sky-600">|</span>
+        <span class="text-slate-300 tracking-wider text-[11px]">BUILT WITH LOGIC. CREATED WITH IMAGINATION.</span>
+      </div>
+
+      <div class="flex items-center space-x-3 text-slate-300">
+        <span>&copy; 2026</span>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-slate-200 hover:text-[#00d8ff] transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PROCEDURAL PIXEL-ART RENDERER (BLUE MONOCHROME PALETTE)
+       ========================================================= -->
+  <script>
+    // Blue Monochrome Dither Palette matching the Turbo Pascal Art aesthetic
+    const PALETTE = [
+      [2, 8, 19],      // 0: Deepest midnight
+      [4, 20, 48],     // 1: Dark navy shadow
+      [8, 44, 98],     // 2: Deep royal blue
+      [14, 82, 168],   // 3: Mid cobalt
+      [28, 134, 232],  // 4: Bright electric blue
+      [84, 194, 255],  // 5: Glowing cyan-blue
+      [185, 238, 255], // 6: Ice cyan highlight
+      [238, 250, 255]  // 7: Pure white-cyan starlight
+    ];
+
+    // Ordered 4x4 Bayer dithering matrix for authentic retro pixel shading
+    const BAYER4 = [
+      [ 0,  8,  2, 10],
+      [12,  4, 14,  6],
+      [ 3, 11,  1,  9],
+      [15,  7, 13,  5]
+    ];
+
+    function setPixelDithered(data, width, x, y, intensity) {
+      const idx = (y * width + x) * 4;
+      const clamped = Math.max(0, Math.min(0.999, intensity));
+      const scaled = clamped * (PALETTE.length - 1);
+      const base = Math.floor(scaled);
+      const frac = scaled - base;
+      const threshold = (BAYER4[y & 3][x & 3] + 0.5) / 16;
+      const colorIdx = Math.min(PALETTE.length - 1, base + (frac > threshold ? 1 : 0));
+      const [r, g, b] = PALETTE[colorIdx];
+      data[idx] = r;
+      data[idx + 1] = g;
+      data[idx + 2] = b;
+      data[idx + 3] = 255;
+    }
+
+    // 1. HERO CASTLE ON ROCKY CLIFF WITH FULL MOON & WATER REFLECTIONS
+    function drawHeroCastle() {
+      const canvas = document.getElementById('heroCastleCanvas');
+      if (!canvas) return;
+      const W = 420;
+      const H = 220;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const img = ctx.createImageData(W, H);
+      const d = img.data;
+
+      const moonX = 205;
+      const moonY = 66;
+      const moonR = 34;
+      const waterY = 178;
+
+      // Pseudo-random deterministic noise
+      const hash = (x, y) => {
+        const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+        return n - Math.floor(n);
+      };
+
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const dx = x - moonX;
+          const dy = y - moonY;
+          const distMoon = Math.sqrt(dx * dx + dy * dy);
+
+          // Base sky gradient & atmospheric moon halo
+          let lum = 0.04 + Math.max(0, 1 - distMoon / 155) * 0.44;
+
+          // Subtle night clouds bands
+          const cloud = Math.sin(x * 0.045 + Math.sin(y * 0.09) * 2.2) * Math.cos(y * 0.11);
+          if (y < waterY && cloud > 0.25) {
+            lum += (cloud - 0.25) * 0.18 * Math.max(0, 1 - distMoon / 180);
+          }
+
+          // Starry night specks
+          if (y < waterY - 20 && distMoon > moonR + 8 && hash(x, y) > 0.994) {
+            lum = 0.78;
+          }
+
+          // Full Moon with crater texture
+          if (distMoon <= moonR) {
+            const nx = dx / moonR;
+            const ny = dy / moonR;
+            const crater =
+              Math.sin(nx * 5.2 + 0.5) * Math.cos(ny * 4.8) * 0.11 +
+              Math.cos((nx - ny) * 8.5) * 0.06;
+            const edgeShade = Math.sqrt(Math.max(0, 1 - (nx * nx + ny * ny) * 0.65));
+            lum = 0.76 + edgeShade * 0.24 + crater;
+          }
+
+          // Distant Mountain Range (Left & Right)
+          const leftRidge = 112 + Math.sin(x * 0.032) * 18 + Math.cos(x * 0.09) * 7 - Math.max(0, (155 - x) * 0.22);
+          const rightRidge = 128 + Math.cos(x * 0.038) * 14 + Math.sin(x * 0.11) * 6;
+          if (y < waterY && y > leftRidge && x < 185) {
+            const slopeShade = ((y - leftRidge) / 55) * 0.16 + hash(x >> 1, y >> 1) * 0.08;
+            const rim = (y - leftRidge < 2.2) ? 0.25 : 0;
+            lum = 0.10 + slopeShade + rim;
+          }
+          if (y < waterY && y > rightRidge && x > 235) {
+            const slopeShade = ((y - rightRidge) / 50) * 0.14 + hash(x >> 1, y >> 1) * 0.07;
+            const rim = (y - rightRidge < 2.0) ? 0.22 : 0;
+            lum = 0.09 + slopeShade + rim;
+          }
+
+          // Central Rocky Crag supporting the Castle
+          const cragCenter = 216;
+          const cragHalfWidth = Math.max(0, (y - 98) * 0.72 + Math.sin(y * 0.24) * 5);
+          if (y >= 100 && y < waterY && Math.abs(x - cragCenter) < cragHalfWidth) {
+            const relX = (x - cragCenter) / (cragHalfWidth + 1);
+            // Moonlit left/center edge vs dark shadow right side
+            const facet = Math.sin(x * 0.28 + y * 0.19) * 0.12 + hash(x, y) * 0.09;
+            const moonRim = relX < -0.55 ? 0.34 : (relX < 0.05 ? 0.18 : 0.04);
+            lum = 0.08 + moonRim + facet;
+          }
+
+          // Gothic Fantasy Castle Silhouette & Lit Towers (x: 192..242, y: 42..106)
+          const inTower = (tx, ty, tw, th, spireH) => {
+            if (x >= tx && x < tx + tw && y >= ty && y < ty + th) return true;
+            const mid = tx + tw / 2;
+            if (y >= ty - spireH && y < ty) {
+              const half = ((y - (ty - spireH)) / spireH) * (tw / 2 + 1);
+              if (Math.abs(x - mid) <= half) return true;
+            }
+            return false;
+          };
+
+          const castleHit =
+            inTower(194, 72, 10, 32, 14) || // Left watchtower
+            inTower(204, 62, 13, 42, 18) || // Tall main keep
+            inTower(217, 68, 11, 36, 15) || // Right spire
+            inTower(228, 78, 10, 26, 11) || // Far right turret
+            (x >= 198 && x <= 234 && y >= 82 && y <= 104); // Main castle wall
+
+          if (castleHit) {
+            // Dark silhouette with crisp moonlit western edge & tiny glowing castle windows
+            const isLeftEdge = (x === 194 || x === 204 || x === 217 || x === 228);
+            const isWindow =
+              ((x === 209 || x === 211) && (y === 74 || y === 83)) ||
+              ((x === 221) && (y === 79 || y === 88)) ||
+              ((x === 198) && (y === 81));
+            if (isWindow) {
+              lum = 0.88;
+            } else if (isLeftEdge) {
+              lum = 0.56;
+            } else {
+              lum = 0.05 + hash(x, y) * 0.04;
+            }
+          }
+
+          // Shimmering Moonlit Water Below (y >= waterY)
+          if (y >= waterY) {
+            const wy = y - waterY;
+            const ripple = Math.sin(wy * 1.15 + Math.sin(x * 0.14) * 2.5);
+            const spread = 14 + wy * 0.85;
+            const distCol = Math.abs(x - moonX + Math.sin(wy * 0.6) * 4);
+            const reflection = Math.max(0, 1 - distCol / spread);
+            lum = 0.06 + reflection * (0.58 + ripple * 0.28) + (ripple > 0.78 ? 0.14 : 0);
+          }
+
+          setPixelDithered(d, W, x, y, lum);
+        }
+      }
+
+      ctx.putImageData(img, 0, 0);
+    }
+
+    // 2. BLUE PIXEL-ART WIZARD PORTRAIT (IN 01 / ABOUT QUOTE BOX)
+    function drawWizardPortrait() {
+      const canvas = document.getElementById('wizardCanvas');
+      if (!canvas) return;
+      const W = 136;
+      const H = 128;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const img = ctx.createImageData(W, H);
+      const d = img.data;
+
+      const cx = 64;
+
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          let lum = 0.05 + ((W - x) / W) * 0.06;
+
+          // Arcane aura behind wizard
+          const distAura = Math.hypot(x - cx, y - 62);
+          if (distAura < 58) {
+            lum += (1 - distAura / 58) * 0.16;
+          }
+
+          // Pointed Wizard Hat (y: 8..46)
+          if (y >= 8 && y <= 46) {
+            const bend = Math.max(0, (24 - y) * 0.45);
+            const hatCenter = cx + bend;
+            const halfW = ((y - 8) / 38) * 25;
+            if (Math.abs(x - hatCenter) <= halfW) {
+              const fold = Math.sin((x - hatCenter) * 0.35 + y * 0.18) * 0.16;
+              const shade = 0.38 - ((x - hatCenter) / (halfW + 1)) * 0.22 + fold;
+              lum = Math.max(0.14, shade);
+            }
+          }
+
+          // Wide Hat Brim (y: 43..51)
+          const brimDx = (x - cx) / 42;
+          const brimDy = (y - 47) / 5.5;
+          if (brimDx * brimDx + brimDy * brimDy <= 1) {
+            lum = 0.46 - brimDx * 0.22 + Math.sin(x * 0.25) * 0.07;
+          }
+
+          // Face, Brow & Glowing Eyes (y: 49..68)
+          if (y >= 49 && y <= 68 && Math.abs(x - cx) <= 15) {
+            const faceShade = 0.48 - ((x - cx) / 18) * 0.18;
+            lum = faceShade;
+            // Deep brow shadow
+            if (y >= 51 && y <= 54) lum = 0.16;
+            // Glowing cyan wizard eyes
+            if (y >= 55 && y <= 57 && ((x >= cx - 8 && x <= cx - 4) || (x >= cx + 4 && x <= cx + 8))) {
+              lum = 0.96;
+            }
+            // Nose bridge
+            if (Math.abs(x - cx) <= 1 && y >= 55 && y <= 63) {
+              lum = 0.72;
+            }
+          }
+
+          // Long Flowing Beard & Mustache (y: 63..126)
+          if (y >= 63) {
+            const beardW = Math.min(26, 15 + (y - 63) * 0.26 - Math.max(0, (y - 102) * 0.45));
+            const wave = Math.sin(y * 0.22) * 2.2;
+            if (Math.abs(x - (cx + wave)) <= beardW) {
+              const strand = Math.sin(x * 0.75 + Math.sin(y * 0.15) * 2) * 0.18;
+              const highlight = 0.64 - Math.abs(x - cx) / (beardW + 4) * 0.28 + strand;
+              lum = Math.max(0.22, highlight);
+            }
+          }
+
+          // Wizard Robe Shoulders (y: 84..127)
+          if (y >= 84) {
+            const robeW = 24 + (y - 84) * 0.62;
+            if (Math.abs(x - cx) <= robeW && Math.abs(x - cx) > 16) {
+              const fold = Math.cos((x - cx) * 0.28) * 0.14;
+              lum = 0.28 - ((x - cx) / robeW) * 0.14 + fold;
+            }
+          }
+
+          // Wooden Staff & Glowing Arcane Orb on Right (x ~ 106)
+          const staffX = 107 - (y - 40) * 0.08;
+          if (y >= 46 && Math.abs(x - staffX) <= 2.2) {
+            lum = x < staffX ? 0.62 : 0.28;
+          }
+          const orbDist = Math.hypot(x - 108, y - 38);
+          if (orbDist <= 8) {
+            lum = 0.95 - (orbDist / 8) * 0.35;
+          } else if (orbDist <= 16) {
+            lum += (1 - (orbDist - 8) / 8) * 0.32;
+          }
+
+          setPixelDithered(d, W, x, y, lum);
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+
+    // 3. CARD 1 THUMBNAIL: ASCII SCANLINE WOMAN PORTRAIT
+    function drawAsciiPortraitCard() {
+      const canvas = document.getElementById('cardAsciiCanvas');
+      if (!canvas) return;
+      const W = 180;
+      const H = 86;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const img = ctx.createImageData(W, H);
+      const d = img.data;
+
+      const cx = 92;
+      const cy = 44;
+
+      for (let y = 0; y < H; y++) {
+        // Horizontal ASCII scanline modulation
+        const scanline = (y % 2 === 0) ? 1.0 : 0.32;
+        for (let x = 0; x < W; x++) {
+          let lum = 0.06;
+
+          // Flowing hair silhouette
+          const hx = (x - (cx + 4)) / 36;
+          const hy = (y - (cy + 4)) / 42;
+          if (hx * hx + hy * hy <= 1) {
+            const wave = Math.sin(x * 0.32 + y * 0.14) * 0.18;
+            lum = (0.34 + wave) * scanline;
+          }
+
+          // Face oval
+          const fx = (x - cx) / 21;
+          const fy = (y - cy) / 27;
+          if (fx * fx + fy * fy <= 1) {
+            const light = 0.74 - fx * 0.25 - Math.abs(fy) * 0.15;
+            lum = light * scanline;
+
+            // Eyes
+            if (y >= cy - 6 && y <= cy - 3 && ((x >= cx - 11 && x <= cx - 5) || (x >= cx + 4 && x <= cx + 10))) {
+              lum = (x === cx - 8 || x === cx + 7) ? 0.96 : 0.14;
+            }
+            // Lips
+            if (y >= cy + 11 && y <= cy + 13 && Math.abs(x - cx) <= 6) {
+              lum = 0.85 * scanline;
+            }
+          }
+
+          // ASCII character block breaks every 3px
+          if (x % 3 === 0) lum *= 0.72;
+
+          setPixelDithered(d, W, x, y, lum);
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+
+    // 4. CARD 2 THUMBNAIL: MANDELBROT FRACTAL WORLD
+    function drawFractalCard() {
+      const canvas = document.getElementById('cardFractalCanvas');
+      if (!canvas) return;
+      const W = 180;
+      const H = 86;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const img = ctx.createImageData(W, H);
+      const d = img.data;
+
+      const maxIter = 42;
+      for (let py = 0; py < H; py++) {
+        for (let px = 0; px < W; px++) {
+          const x0 = (px - W * 0.62) / (W * 0.34);
+          const y0 = (py - H * 0.5) / (H * 0.44);
+          let x = 0;
+          let y = 0;
+          let iter = 0;
+          while (x * x + y * y <= 4 && iter < maxIter) {
+            const xtemp = x * x - y * y + x0;
+            y = 2 * x * y + y0;
+            x = xtemp;
+            iter++;
+          }
+          let lum = 0.04;
+          if (iter < maxIter) {
+            const t = iter / maxIter;
+            lum = 0.16 + Math.pow(t, 0.58) * 0.84;
+          }
+          setPixelDithered(d, W, px, py, lum);
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+
+    // 5. CARD 3 THUMBNAIL: RETRO SYNTHWAVE SUN & GRID
+    function drawRetroGridCard() {
+      const canvas = document.getElementById('cardRetroCanvas');
+      if (!canvas) return;
+      const W = 180;
+      const H = 86;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const img = ctx.createImageData(W, H);
+      const d = img.data;
+
+      const horizon = 46;
+      const sunX = 90;
+      const sunY = 36;
+      const sunR = 22;
+
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          let lum = 0.06;
+
+          if (y < horizon) {
+            // Sky + Retro Striped Sun
+            const dist = Math.hypot(x - sunX, y - sunY);
+            lum = 0.08 + Math.max(0, 1 - dist / 95) * 0.26;
+            if (dist <= sunR) {
+              const stripe = (y > sunY + 2 && (y % 4 === 0)) ? 0.15 : 0.92;
+              lum = stripe;
+            }
+            // Wireframe Mountains on Horizon
+            const mHeight = Math.abs(x - sunX) > 18
+              ? Math.sin(x * 0.09) * 10 + Math.cos(x * 0.21) * 6 + 14
+              : 4;
+            const mTop = horizon - mHeight;
+            if (y >= mTop) {
+              const isEdge = Math.abs(y - mTop) < 1.3 || ((x + y) % 11 === 0);
+              lum = isEdge ? 0.72 : 0.08;
+            }
+          } else {
+            // Perspective Retro Grid Floor
+            const depth = (y - horizon + 1) / (H - horizon);
+            const perspX = (x - sunX) / (depth * 1.4 + 0.18);
+            const gridX = Math.abs(perspX % 18) < 1.2;
+            const gridY = Math.floor(Math.pow(depth, 0.65) * 14) !== Math.floor(Math.pow(Math.max(0, depth - 0.025), 0.65) * 14);
+            lum = (gridX || gridY) ? (0.45 + depth * 0.52) : (0.06 + depth * 0.08);
+          }
+
+          setPixelDithered(d, W, x, y, lum);
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+
+    // 6. CARD 4 THUMBNAIL: ALGORITHMIC GEOMETRIC MANDALA
+    function drawMandalaCard() {
+      const canvas = document.getElementById('cardMandalaCanvas');
+      if (!canvas) return;
+      const W = 180;
+      const H = 86;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const img = ctx.createImageData(W, H);
+      const d = img.data;
+
+      const cx = W / 2;
+      const cy = H / 2;
+
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const dx = x - cx;
+          const dy = y - cy;
+          const r = Math.hypot(dx, dy);
+          const theta = Math.atan2(dy, dx);
+
+          const petals1 = Math.abs(Math.cos(theta * 6 + r * 0.14));
+          const petals2 = Math.abs(Math.sin(theta * 12 - r * 0.18));
+          const ring = Math.abs(Math.sin(r * 0.34));
+
+          const pattern = (petals1 * 0.5 + petals2 * 0.5) * ring;
+          const falloff = Math.max(0, 1 - r / 54);
+          let lum = 0.05 + Math.pow(pattern, 1.35) * falloff * 0.95;
+
+          if (r < 6) lum = 0.88;
+
+          setPixelDithered(d, W, x, y, lum);
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+
+    // Interactive Compiler Flash on Turbo Pascal 7.0 IDE Window
+    function runCompilerFlash() {
+      const statusEl = document.getElementById('compilerStatusText');
+      if (!statusEl) return;
+      statusEl.textContent = 'COMPILING ART.PAS...';
+      statusEl.classList.remove('text-[#55ffff]');
+      statusEl.classList.add('text-[#ffff55]');
+      setTimeout(() => {
+        statusEl.textContent = 'COMPILE SUCCESSFUL';
+        statusEl.classList.remove('text-[#ffff55]');
+        statusEl.classList.add('text-[#55ff55]');
+        setTimeout(() => {
+          statusEl.textContent = 'COMPILER: READY';
+          statusEl.classList.remove('text-[#55ff55]');
+          statusEl.classList.add('text-[#55ffff]');
+        }, 1200);
+      }, 450);
+    }
+
+    // Render all procedural blue-monochrome pixel-art scenes on load
+    window.addEventListener('DOMContentLoaded', () => {
+      drawHeroCastle();
+      drawWizardPortrait();
+      drawAsciiPortraitCard();
+      drawFractalCard();
+      drawRetroGridCard();
+      drawMandalaCard();
+    });
+  </script>
 </body>
 </html>
