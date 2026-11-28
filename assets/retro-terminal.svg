@@ -1,87 +1,78 @@
 
 <svg xmlns="http://www.w3.org/2000/svg"
-     width="1200" height="580" viewBox="0 0 1200 580">
+     width="1200" height="800" viewBox="0 0 1200 800">
 
   <defs>
-    <linearGradient id="screen" x2="0" y2="1">
-      <stop offset="0%" stop-color="#001b08"/>
-      <stop offset="100%" stop-color="#000800"/>
-    </linearGradient>
-
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
 
-    <pattern id="scanlines" width="4" height="6"
+    <pattern id="scanlines" width="4" height="5"
              patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#8aff9c" opacity=".08"/>
+      <rect width="4" height="2" fill="#8aff9c" opacity="0.07"/>
     </pattern>
+
+    <radialGradient id="background">
+      <stop offset="0%" stop-color="#00200a"/>
+      <stop offset="100%" stop-color="#000800"/>
+    </radialGradient>
   </defs>
 
-  <rect width="1200" height="580" fill="#020502"/>
-  <rect x="18" y="18" width="1164" height="544"
-        rx="28" fill="url(#screen)"
-        stroke="#17652a" stroke-width="5"/>
+  <!-- FULL RECTANGULAR CRT SCREEN -->
+  <rect width="1200" height="800" fill="url(#background)"/>
 
-  <g fill="#39ff65" font-family="Courier New, monospace"
+  <rect x="1" y="1" width="1198" height="798"
+        fill="none" stroke="#087c28" stroke-width="2"/>
+
+  <!-- TERMINAL TEXT -->
+  <g fill="#39ff65"
+     font-family="Courier New, monospace"
+     font-size="17"
+     xml:space="preserve"
      filter="url(#glow)">
 
-    <text x="65" y="85" font-size="29"
-          font-weight="bold" letter-spacing="2">
-      MONOCHROME DISPLAY TERMINAL
+    <text x="35" y="48">
+      <tspan x="35" dy="0">╔══════════════════════════════════════════════════════════════╗</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">║   MONOCHROME DISPLAY TERMINAL             80 COL × 25 ROW    ║</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">║   ██████╗ ███████╗████████╗██████╗  ██████╗                  ║</tspan>
+      <tspan x="35" dy="29">║   ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗██╔═══██╗                 ║</tspan>
+      <tspan x="35" dy="29">║   ██████╔╝█████╗     ██║   ██████╔╝██║   ██║                 ║</tspan>
+      <tspan x="35" dy="29">║   ██╔══██╗██╔══╝     ██║   ██╔══██╗██║   ██║                 ║</tspan>
+      <tspan x="35" dy="29">║   ██║  ██║███████╗   ██║   ██║  ██║╚██████╔╝                 ║</tspan>
+      <tspan x="35" dy="29">║   ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝                  ║</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">║   RETRO_LAB                                                  ║</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">╠══════════════════════════════════════════════════════════════╣</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">║   BOOT SEQUENCE INITIATED...                                 ║</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">║   LOADING DEVELOPER PROFILE                                  ║</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">║   AI MODULE ............ [OK]                                ║</tspan>
+      <tspan x="35" dy="29">║   AUDIO ENGINE ......... [OK]                                ║</tspan>
+      <tspan x="35" dy="29">║   RESEARCH SYSTEM ...... [OK]                                ║</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">╠══════════════════════════════════════════════════════════════╣</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">║   WELCOME TO THE LAB_                                        ║</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">║   ALL SYSTEMS OPERATIONAL.                                   ║</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">║   PHOSPHOR GREEN // MONOCHROME // 198X                       ║</tspan>
+      <tspan x="35" dy="29">║                                                              ║</tspan>
+      <tspan x="35" dy="29">╚══════════════════════════════════════════════════════════════╝</tspan>
     </text>
-
-    <text x="1135" y="85" font-size="23"
-          text-anchor="end">
-      80 COL × 25 ROW
-    </text>
-
-    <path d="M65 110 H1135" stroke="#39ff65" stroke-width="3"/>
-
-    <text x="65" y="225" font-size="104"
-          font-weight="bold" letter-spacing="8">
-      RETRO_LAB
-    </text>
-
-    <path d="M65 255 H1135" stroke="#39ff65"
-          stroke-width="4" stroke-dasharray="14 7"/>
-
-    <text x="65" y="320" font-size="32">
-      BOOT SEQUENCE INITIATED...
-    </text>
-
-    <text x="65" y="365" font-size="32">
-      LOADING DEVELOPER PROFILE
-    </text>
-
-    <text x="65" y="420" font-size="29">
-      AI MODULE ............ [OK]
-    </text>
-
-    <text x="65" y="460" font-size="29">
-      AUDIO ENGINE ......... [OK]
-    </text>
-
-    <text x="65" y="500" font-size="29">
-      RESEARCH SYSTEM ...... [OK]
-    </text>
-
-    <path d="M65 525 H1135" stroke="#39ff65"
-          stroke-width="3" stroke-dasharray="14 7"/>
-
-    <text x="65" y="570" font-size="30"
-          font-weight="bold">
-      WELCOME TO THE LAB_
-    </text>
-
   </g>
 
-  <rect x="18" y="18" width="1164" height="544"
-        rx="28" fill="url(#scanlines)"
-        pointer-events="none"/>
+  <!-- CRT SCANLINES -->
+  <rect width="1200" height="800"
+        fill="url(#scanlines)" pointer-events="none"/>
 
 </svg>
