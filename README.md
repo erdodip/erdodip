@@ -1,35 +1,41 @@
 
+<img src="assets/retro-terminal.svg" width="100%" alt="RETRO_LAB CRT Terminal">
+
+---
+
+## SYSTEM INFORMATION
+
 ```text
-╔══════════════════════════════════════════════════════════════╗
-║                                                              ║
-║   MONOCHROME DISPLAY TERMINAL             80 COL × 25 ROW    ║
-║                                                              ║
-║   ██████╗ ███████╗████████╗██████╗  ██████╗                  ║
-║   ██╔══██╗██╔════╝╚══██╔══╝██╔══██╗██╔═══██╗                 ║
-║   ██████╔╝█████╗     ██║   ██████╔╝██║   ██║                 ║
-║   ██╔══██╗██╔══╝     ██║   ██╔══██╗██║   ██║                 ║
-║   ██║  ██║███████╗   ██║   ██║  ██║╚██████╔╝                 ║
-║   ╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝                  ║
-║                                                              ║
-║   RETRO_LAB                                                  ║
-║                                                              ║
-╠══════════════════════════════════════════════════════════════╣
-║                                                              ║
-║   BOOT SEQUENCE INITIATED...                                 ║
-║                                                              ║
-║   LOADING DEVELOPER PROFILE                                  ║
-║                                                              ║
-║   AI MODULE ............ [OK]                                ║
-║   AUDIO ENGINE ......... [OK]                                ║
-║   RESEARCH SYSTEM ...... [OK]                                ║
-║                                                              ║
-╠══════════════════════════════════════════════════════════════╣
-║                                                              ║
-║   WELCOME TO THE LAB_                                        ║
-║                                                              ║
-║   ALL SYSTEMS OPERATIONAL.                                   ║
-║                                                              ║
-║   PHOSPHOR GREEN // MONOCHROME // 198X                       ║
-║                                                              ║
-╚══════════════════════════════════════════════════════════════╝
+DEVELOPER      : RETRO_LAB
+ENVIRONMENT    : EXPERIMENTAL
+DISPLAY        : MONOCHROME CRT
+ARCHITECTURE   : DIGITAL
+STATUS         : ONLINE
 ```
+
+## RESEARCH DIVISIONS
+
+```text
+[01] ARTIFICIAL INTELLIGENCE
+[02] DIGITAL AUDIO ENGINEERING
+[03] SOFTWARE DEVELOPMENT
+[04] SIGNAL PROCESSING
+[05] EXPERIMENTAL SYSTEMS
+```
+
+## CURRENT OPERATIONS
+
+```text
+> INITIALIZING RESEARCH ENVIRONMENT...
+> LOADING DEVELOPMENT MODULES...
+> ALL SYSTEMS OPERATIONAL_
+
+```
+
+---
+
+<div align="left">
+
+`END OF TRANSMISSION // 198X`
+
+</div>
