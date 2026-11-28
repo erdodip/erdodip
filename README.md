@@ -1,2 +1,2 @@
 
-[▶ TURBOPASCAL_ART](https://FELHASZNALONEVED.github.io/REPO_NEV/)
+[TURBOPASCAL_ART](https://erdodip.github.io/turbopascal-art/)
