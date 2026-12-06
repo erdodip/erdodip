@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./terminal.svg" width="100%" alt="a terminal replaying a programming life, from DOS to vibecoding" />
+<img src="./terminal.svg" width="100%" alt="replay.exe: a programming life from DOS to vibecoding, ending in a Mad VibeCoder arcade screen" />
 
 <br/>
 
