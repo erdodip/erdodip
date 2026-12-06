@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./terminal.svg" width="100%" alt="phosphor terminal: boot sequence, then a short note on vibecoding" />
+<img src="./terminal.svg" width="100%" alt="a terminal replaying a programming life, from DOS to vibecoding" />
 
 <br/>
 
