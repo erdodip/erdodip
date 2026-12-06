@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 384" width="860" height="384" role="img" aria-label="vibecoding manifesto">
+<style>
+text{font-family:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:15px;white-space:pre;letter-spacing:0}
+.blink{animation:bl 1.05s steps(1,end) infinite}@keyframes bl{0%{opacity:1}55%{opacity:0}}
+.screen{animation:fade 36s linear infinite}@keyframes fade{0%,95.556%{opacity:1}98.889%,100%{opacity:0}}
+.flick{animation:fl 5.3s infinite}@keyframes fl{0%,100%{opacity:1}41%{opacity:.96}42%{opacity:1}77%{opacity:.93}78%{opacity:.99}}
+.roll{animation:ro 7s linear infinite}@keyframes ro{0%{transform:translateY(-140px)}100%{transform:translateY(424px)}}
+@keyframes k1{0%,2.222%{transform:translateX(0)}6.515%,100%{transform:translateX(158.10px)}}.k1{animation:k1 36s infinite;animation-timing-function:steps(17,end)}
+@keyframes k2{0%,2.222%{opacity:0}2.232%,7.210%{opacity:1}7.220%,100%{opacity:0}}.k2{animation:k2 36s linear infinite}
+@keyframes k3{0%,10.960%{transform:translateX(0)}16.263%,100%{transform:translateX(195.30px)}}.k3{animation:k3 36s infinite;animation-timing-function:steps(21,end)}
+@keyframes k4{0%,10.960%{opacity:0}10.970%,16.957%{opacity:1}16.967%,100%{opacity:0}}.k4{animation:k4 36s linear infinite}
+@keyframes k5{0%,18.207%{transform:translateX(0)}25.025%,100%{transform:translateX(251.10px)}}.k5{animation:k5 36s infinite;animation-timing-function:steps(27,end)}
+@keyframes k6{0%,18.207%{opacity:0}18.217%,25.720%{opacity:1}25.730%,100%{opacity:0}}.k6{animation:k6 36s linear infinite}
+@keyframes k7{0%,26.970%{transform:translateX(0)}34.040%,100%{transform:translateX(260.40px)}}.k7{animation:k7 36s infinite;animation-timing-function:steps(28,end)}
+@keyframes k8{0%,26.970%{opacity:0}26.980%,34.735%{opacity:1}34.745%,100%{opacity:0}}.k8{animation:k8 36s linear infinite}
+@keyframes k9{0%,35.985%{transform:translateX(0)}39.268%,100%{transform:translateX(120.90px)}}.k9{animation:k9 36s infinite;animation-timing-function:steps(13,end)}
+@keyframes k10{0%,35.985%{opacity:0}35.995%,39.962%{opacity:1}39.972%,100%{opacity:0}}.k10{animation:k10 36s linear infinite}
+@keyframes k11{0%,43.712%{transform:translateX(0)}50.025%,100%{transform:translateX(232.50px)}}.k11{animation:k11 36s infinite;animation-timing-function:steps(25,end)}
+@keyframes k12{0%,43.712%{opacity:0}43.722%,50.720%{opacity:1}50.730%,100%{opacity:0}}.k12{animation:k12 36s linear infinite}
+@keyframes k13{0%,51.970%{transform:translateX(0)}56.263%,100%{transform:translateX(158.10px)}}.k13{animation:k13 36s infinite;animation-timing-function:steps(17,end)}
+@keyframes k14{0%,51.970%{opacity:0}51.980%,56.957%{opacity:1}56.967%,100%{opacity:0}}.k14{animation:k14 36s linear infinite}
+@keyframes k15{0%,58.207%{transform:translateX(0)}62.753%,100%{transform:translateX(167.40px)}}.k15{animation:k15 36s infinite;animation-timing-function:steps(18,end)}
+@keyframes k16{0%,58.207%{opacity:0}58.217%,63.447%{opacity:1}63.457%,100%{opacity:0}}.k16{animation:k16 36s linear infinite}
+@keyframes k17{0%,64.697%{transform:translateX(0)}71.010%,100%{transform:translateX(232.50px)}}.k17{animation:k17 36s infinite;animation-timing-function:steps(25,end)}
+@keyframes k18{0%,64.697%{opacity:0}64.707%,71.705%{opacity:1}71.715%,100%{opacity:0}}.k18{animation:k18 36s linear infinite}
+@keyframes k19{0%,75.177%{transform:translateX(0)}77.492%,100%{transform:translateX(46.50px)}}.k19{animation:k19 36s infinite;animation-timing-function:steps(5,end)}
+@keyframes k20{0%,75.177%{opacity:0}75.187%,100.000%{opacity:1}100.010%,100%{opacity:0}}.k20{animation:k20 36s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.rc{display:none}.rm{mask:none}}
+</style>
+<defs>
+<mask id="mk1" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="384"><rect class="k1" x="-162.1" y="41" width="198.1" height="27" fill="#fff"/></mask>
+<mask id="mk3" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="384"><rect class="k3" x="-199.3" y="87" width="235.3" height="27" fill="#fff"/></mask>
+<mask id="mk5" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="384"><rect class="k5" x="-255.1" y="110" width="291.1" height="27" fill="#fff"/></mask>
+<mask id="mk7" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="384"><rect class="k7" x="-264.4" y="133" width="300.4" height="27" fill="#fff"/></mask>
+<mask id="mk9" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="384"><rect class="k9" x="-124.9" y="156" width="160.9" height="27" fill="#fff"/></mask>
+<mask id="mk11" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="384"><rect class="k11" x="-236.5" y="202" width="272.5" height="27" fill="#fff"/></mask>
+<mask id="mk13" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="384"><rect class="k13" x="-162.1" y="225" width="198.1" height="27" fill="#fff"/></mask>
+<mask id="mk15" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="384"><rect class="k15" x="-171.4" y="248" width="207.4" height="27" fill="#fff"/></mask>
+<mask id="mk17" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="384"><rect class="k17" x="-236.5" y="271" width="272.5" height="27" fill="#fff"/></mask>
+<mask id="mk19" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="384"><rect class="k19" x="-50.5" y="317" width="86.5" height="27" fill="#fff"/></mask>
+<filter id="glow" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1.2" fill="#000" opacity=".38"/></pattern>
+<radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".85"/></radialGradient>
+<radialGradient id="bloom" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffb000" stop-opacity=".07"/><stop offset="100%" stop-color="#ffb000" stop-opacity="0"/></radialGradient>
+<linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb000" stop-opacity="0"/><stop offset=".5" stop-color="#ffb000" stop-opacity=".05"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></linearGradient>
+<clipPath id="tube"><rect x="6" y="6" width="848" height="372" rx="26"/></clipPath>
+</defs>
+<rect width="860" height="384" rx="30" fill="#050302"/>
+<g clip-path="url(#tube)">
+<rect width="860" height="384" fill="#110902"/>
+<rect width="860" height="384" fill="url(#bloom)"/>
+<g class="flick"><g filter="url(#glow)">
+<text x="36" y="30" fill="#8a5a00" font-size="12">~/notes  ::  read-only  ::  do not fold</text>
+<rect x="36" y="38" width="788" height="1" fill="#8a5a00" opacity=".5"/>
+<g class="screen">
+<g mask="url(#mk1)" class="rm"><text x="36.0" y="60" fill="#8a5a00" >// vibecoding.txt</text></g>
+<g class="k1 rc"><g class="k2"><g class="blink"><rect x="36.0" y="47" width="9.3" height="17" fill="#ffb000"/></g></g></g>
+<g mask="url(#mk3)" class="rm"><text x="36.0" y="106" fill="#ffb000" >i describe a feeling.</text></g>
+<g class="k3 rc"><g class="k4"><g class="blink"><rect x="36.0" y="93" width="9.3" height="17" fill="#ffb000"/></g></g></g>
+<g mask="url(#mk5)" class="rm"><text x="36.0" y="129" fill="#ffb000" >the machine writes it down.</text></g>
+<g class="k5 rc"><g class="k6"><g class="blink"><rect x="36.0" y="116" width="9.3" height="17" fill="#ffb000"/></g></g></g>
+<g mask="url(#mk7)" class="rm"><text x="36.0" y="152" fill="#ffb000" >i break it. bend it. listen.</text></g>
+<g class="k7 rc"><g class="k8"><g class="blink"><rect x="36.0" y="139" width="9.3" height="17" fill="#ffb000"/></g></g></g>
+<g mask="url(#mk9)" class="rm"><text x="36.0" y="175" fill="#ffb000" >we try again.</text></g>
+<g class="k9 rc"><g class="k10"><g class="blink"><rect x="36.0" y="162" width="9.3" height="17" fill="#ffb000"/></g></g></g>
+<g mask="url(#mk11)" class="rm"><text x="36.0" y="221" fill="#ffb000" >somewhere inside the loop</text></g>
+<g class="k11 rc"><g class="k12"><g class="blink"><rect x="36.0" y="208" width="9.3" height="17" fill="#ffb000"/></g></g></g>
+<g mask="url(#mk13)" class="rm"><text x="36.0" y="244" fill="#ffb000" >a program appears</text></g>
+<g class="k13 rc"><g class="k14"><g class="blink"><rect x="36.0" y="231" width="9.3" height="17" fill="#ffb000"/></g></g></g>
+<g mask="url(#mk15)" class="rm"><text x="36.0" y="267" fill="#ffb000" >that neither of us</text></g>
+<g class="k15 rc"><g class="k16"><g class="blink"><rect x="36.0" y="254" width="9.3" height="17" fill="#ffb000"/></g></g></g>
+<g mask="url(#mk17)" class="rm"><text x="36.0" y="290" fill="#ffb000" >could have written alone.</text></g>
+<g class="k17 rc"><g class="k18"><g class="blink"><rect x="36.0" y="277" width="9.3" height="17" fill="#ffb000"/></g></g></g>
+<g mask="url(#mk19)" class="rm"><text x="36.0" y="336" fill="#8a5a00" >_ eof</text></g>
+<g class="k19 rc"><g class="k20"><g class="blink"><rect x="36.0" y="323" width="9.3" height="17" fill="#ffb000"/></g></g></g>
+</g></g></g>
+<rect class="roll" width="860" height="120" fill="url(#band)"/>
+<rect width="860" height="384" fill="url(#scan)"/>
+<rect width="860" height="384" fill="url(#vig)"/>
+<ellipse cx="258.0" cy="30" rx="301.0" ry="18" fill="#fff" opacity=".025"/>
+</g>
+<rect x="6" y="6" width="848" height="372" rx="26" fill="none" stroke="#000" stroke-width="6" opacity=".6"/>
+</svg>
