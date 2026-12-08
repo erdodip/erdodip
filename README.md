@@ -2,8 +2,20 @@
 
 <img src="./terminal.svg" width="100%" alt="replay.exe: a programming life from DOS to vibecoding, ending in a Mad VibeCoder arcade screen" />
 
-<br/>
+<details>
+<summary><code>▮ ls -a ~</code></summary>
 
-<sub><code>▮ carrier detected ▮</code></sub>
+```text
+$ ls -a ~
+.  ..  .autoexec.bak  .matrix.pas  .vibe
+
+$ cat .matrix.pas
+{ written in 2000. it still falls. }
+
+$ cat .vibe
+ideas first. code follows.
+```
+
+</details>
 
 </div>
