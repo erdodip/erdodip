@@ -4,6 +4,7 @@
 
 <details>
 <summary><code>▮ ls -a ~</code></summary>
+<div align="left">
 
 ```text
 $ ls -a ~
@@ -16,6 +17,7 @@ $ cat .vibe
 ideas first. code follows.
 ```
 
+</div>
 </details>
 
 </div>
